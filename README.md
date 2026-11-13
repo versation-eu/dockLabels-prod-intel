@@ -2,22 +2,44 @@
 
 ---
 
+## v0.9.3 -- 13 November 2026
+
+### Important
+- **Intel Macs still on 0.9.2**: the in-app update button downloads the Apple Silicon build, which will not run on an Intel Mac. Download the Intel build directly instead: https://github.com/versation-eu/dockLabels-prod-intel/releases/latest/download/DockLabels.zip (0.9.3 and later choose the right build automatically).
+
+### New
+- **Additional UI languages**: German, Italian, Spanish, French.
+- **Match label background width with icons**: Matches the icon artwork for short app names. Thanks to Geoff for this idea. Experimental.
+- **Per-app show?/short? labels possible**: more control.
+- **Slightly more structured settings window.**
+
+### Fixed
+- **Multi-monitor support**: labels could disappear/clip during Dock jumping to/from a secondary display.
+- **Auto Settings height**: keeps the Dock "active app" dot visible.
+- **Custom-label fields**: cut/copy/paste support. 30-character limit.
+- **Vertical Offset dead zone**: labels react from the slider's low end.
+- **Possible crash fixed**: inside Color.toHex().
+- **Trial date mismatch.**
+- **Settings window**: stop updating its app list even when closed.
+
+---
+
 ## v0.9.2 -- 07 May 2026
 
 ### Performance & Memory
-- **Fixed massive memory leak** — NSVisualEffectView `.behindWindow` removed, replaced with lightweight semi-transparent CALayer backgrounds
-- **CF memory leaks fixed** — AXUIElementCopyAttributeValue retain counts now properly consumed via `takeRetainedValue()`
-- **CGFontStrike / layer backing store explosion eliminated** — font sizes now rounded to 0.5-step increments during Dock zoom instead of generating 8,400+ unique sizes in 30 seconds
+- **Fixed massive memory leak**: NSVisualEffectView `.behindWindow` removed. Replaced with lightweight semi-transparent CALayer backgrounds
+- **CF memory leaks fixed**: AXUIElementCopyAttributeValue retain counts now consumed via `takeRetainedValue()`
+- **CGFontStrike / layer backing store explosion eliminated**: font sizes rounded to 0.5-step increments during Dock zoom
 - Polling reduced from 144Hz to 60Hz
 - Title/text caching at 5-second intervals, instant refresh on settings change
 
 ### Visual
-- **Labels now have semi-transparent backgrounds** — clean look, theme-aware (light/dark)
+- **Labels now have semi-transparent backgrounds**: clean look. Theme-aware light/dark.
 - Font size slider updates labels in real-time during drag (no more waiting for slider to stop)
 - Vertical offset slider: instant visual feedback
 
 ### Fixes
-- CFArray leak in `getDockIconsCached()` — called at 60Hz, was leaking a CFArray every tick
+- CFArray leak in `getDockIconsCached()`: one CFArray leaked every tick at 60Hz
 - Settings refresh gated on window visibility (was refreshing while hidden)
 - Dock position detection cached for 5s to reduce AX overhead
 
