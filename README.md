@@ -2,6 +2,33 @@
 
 ---
 
+## v0.9.4 -- 14 December 2026
+
+### App Changes
+
+- **Unlimited offline use for licensed users:** Removed the old 30-day offline lockout - once activated, the app keeps working indefinitely even without internet access.
+- **Better first-launch experience:**
+  - Short Name Mode now properly starts enabled on brand-new installs.
+  - While waiting for macOS Accessibility permission, the menu bar icon now appears right away (with an option to open Settings or quit) and properly triggers the macOS permission prompt.
+  - Translated the Accessibility prompt, pending-permission menu item, and expired-trial activation window into all 5 languages (English, German, Italian, Spanish, French).
+- **Live Light/Dark theme switching:** Labels set to Auto theme now update immediately when macOS switches between Light and Dark mode.
+- **More reliable licensing and trial handling:**
+  - Automatically cleans up spaces and capitalization in pasted license keys and fixes cursor/editing glitches in the license field.
+  - Properly handles deactivated, revoked, or refunded keys, and fixes a bug where entering a license after the trial expired could leave the app partially uninitialized.
+  - Fixed date calculations on non-English / non-Gregorian macOS calendars and ensured the earliest trial start date is always kept.
+- **Intel Mac update fix:** Fixed the Intel release packaging (`DockLabels.app` instead of `DockLabels-Intel.app`) and made the in-app updater more resilient when installing updates on Intel Macs.
+- **Crash prevention:** Replaced unsafe force-casts in the Dock reader with safe checks.
+
+### Cloudflare Workers & Backend
+
+- **Trial worker:**
+  - Fixed an off-by-one bug in the 14-day trial day counter so days are calculated cleanly by calendar date.
+- **Licensing worker:**
+  - Secured the Gumroad refund/dispute webhook.
+  - Improved error handling so temporary Gumroad outages are not treated as invalid keys.
+
+---
+
 ## v0.9.3 -- 13 November 2026
 
 ### Important
